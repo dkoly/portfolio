@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DK // SEC_ENG - Portfolio</title>
+<meta name="description" content="Full-spectrum security engineering — web application security, cloud, endpoint hardening, detection engineering, SIEM/SOAR, CI/CD, and automation."/>
+<meta property="og:title" content="DK // SEC_ENG — Security Engineering Portfolio"/>
+<meta property="og:description" content="Full-spectrum security engineering — web application security, cloud, endpoint hardening, detection engineering, SIEM/SOAR, CI/CD, and automation."/>
+<meta property="og:type" content="website"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "on-secondary": "#ffffff",
+          "on-primary": "#ffffff",
+          "surface-muted": "#f5f5f5",
+          "surface-dim": "#dadada",
+          "surface-bright": "#f9f9f9",
+          "on-secondary-fixed-variant": "#464747",
+          "on-error-container": "#93000a",
+          "inverse-on-surface": "#f0f1f1",
+          "on-surface-variant": "#444748",
+          "surface-container-high": "#e8e8e8",
+          "primary-fixed-dim": "#c9c6c5",
+          "on-surface": "#1a1c1c",
+          "surface": "#f9f9f9",
+          "inverse-primary": "#c9c6c5",
+          "tertiary-fixed-dim": "#59de9b",
+          "on-tertiary-fixed": "#002111",
+          "on-background": "#1a1c1c",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e4e2e2",
+          "on-secondary-container": "#646464",
+          "alert-red": "#ff3b1f",
+          "info-blue": "#0057ff",
+          "on-tertiary-container": "#009760",
+          "outline": "#747878",
+          "on-secondary-fixed": "#1b1c1c",
+          "background": "#ffffff",
+          "surface-container": "#eeeeee",
+          "error": "#ba1a1a",
+          "surface-tint": "#5f5e5e",
+          "primary-container": "#1c1b1b",
+          "on-primary-fixed": "#1c1b1b",
+          "primary-fixed": "#e5e2e1",
+          "surface-container-low": "#f3f3f4",
+          "error-container": "#ffdad6",
+          "secondary": "#5e5e5e",
+          "tertiary-fixed": "#78fbb6",
+          "hairline": "#d8d8d8",
+          "tertiary-container": "#002111",
+          "on-tertiary": "#ffffff",
+          "surface-variant": "#e2e2e2",
+          "secondary-fixed": "#e4e2e2",
+          "secondary-fixed-dim": "#c8c6c6",
+          "on-primary-container": "#858383",
+          "on-primary-fixed-variant": "#474646",
+          "tertiary": "#000000",
+          "primary": "#000000",
+          "on-error": "#ffffff",
+          "inverse-surface": "#2f3131",
+          "surface-container-highest": "#e2e2e2",
+          "on-tertiary-fixed-variant": "#005232",
+          "outline-variant": "#c4c7c7",
+          "signal-green": "#00a86b"
+        },
+        borderRadius: {
+          DEFAULT: "0.25rem",
+          lg: "0.5rem",
+          xl: "0.75rem",
+          full: "9999px"
+        },
+        spacing: {
+          margin: "40px",
+          unit: "4px",
+          "section-gap-sm": "64px",
+          "container-max": "1120px",
+          gutter: "24px",
+          "section-gap-lg": "120px"
+        },
+        fontFamily: {
+          display: ["Geist", "sans-serif"],
+          "body-md": ["Geist", "sans-serif"],
+          "headline-md": ["Geist", "sans-serif"],
+          "headline-lg": ["Geist", "sans-serif"],
+          "display-mobile": ["Geist", "sans-serif"],
+          "body-lg": ["Geist", "sans-serif"],
+          "label-mono": ["JetBrains Mono", "monospace"],
+          "label-caps": ["Geist", "sans-serif"]
+        },
+        fontSize: {
+          display: ["72px", {lineHeight: "1.0", letterSpacing: "-0.04em", fontWeight: "800"}],
+          "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}],
+          "headline-md": ["24px", {lineHeight: "1.3", fontWeight: "600"}],
+          "headline-lg": ["32px", {lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700"}],
+          "display-mobile": ["48px", {lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800"}],
+          "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}],
+          "label-mono": ["13px", {lineHeight: "1.5", letterSpacing: "0.05em", fontWeight: "500"}],
+          "label-caps": ["12px", {lineHeight: "1", letterSpacing: "0.1em", fontWeight: "700"}]
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #ffffff;
+    color: #1a1c1c;
+  }
+  .hairline-border {
+    border-color: #d8d8d8;
+    border-width: 1px;
+  }
+  .simulation-container {
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+  .packet {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background-color: #1a1c1c;
+    color: #1a1c1c;
+    border-radius: 50%;
+    transition: transform 0.05s linear;
+    pointer-events: none;
+  }
+  .packet.blocked {
+    background-color: #ff3b1f;
+    color: #ff3b1f;
+    box-shadow: 0 0 4px #ff3b1f;
+  }
+  .packet-label {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    color: inherit;
+    opacity: 0.65;
+    pointer-events: none;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .defense-field {
+    position: absolute;
+    width: 64px;
+    height: 64px;
+    border: 1px solid #00a86b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.5;
+    transition: width 0.2s, height 0.2s, opacity 0.2s;
+  }
+  .defense-field.active {
+    width: 96px;
+    height: 96px;
+    opacity: 0.8;
+    background-color: rgba(0, 168, 107, 0.1);
+  }
+  .node {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid;
+    background-color: transparent;
+    z-index: 10;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .node-threat { border-color: #ff3b1f; }
+  .node-threat.surging { animation: surge-pulse 0.4s ease-in-out infinite; }
+  .node-edge { border-color: #00a86b; }
+  .node-edge.fortified { animation: fortify-pulse 0.8s ease-in-out infinite; }
+  .node-relay {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px dashed #747878;
+    background-color: transparent;
+    z-index: 10;
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  }
+  .node-relay.active {
+    border-color: #747878;
+    border-style: solid;
+    box-shadow: 0 0 3px rgba(255,59,31,0.25);
+    transform: scale(1.15);
+  }
+  .node-relay.compromised {
+    border-color: #ff3b1f;
+    border-style: solid;
+    box-shadow: 0 0 6px rgba(255,59,31,0.5);
+    transform: scale(1.25);
+  }
+  .node-relay.compromised.active {
+    box-shadow: 0 0 10px rgba(255,59,31,0.7);
+    transform: scale(1.4);
+  }
+  .sim-line {
+    stroke: #d8d8d8;
+    stroke-width: 1;
+    stroke-dasharray: 6 4;
+    fill: none;
+  }
+  .fortify-ring {
+    position: absolute;
+    border: 2px solid #00a86b;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 5;
+    animation: fortify-expand 0.9s ease-out infinite;
+  }
+  @keyframes surge-pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(255,59,31,0.4); }
+    50%       { box-shadow: 0 0 0 14px rgba(255,59,31,0.1); }
+  }
+  @keyframes fortify-pulse {
+    0%, 100% { box-shadow: 0 0 0 6px rgba(0,168,107,0.4); }
+    50%       { box-shadow: 0 0 0 20px rgba(0,168,107,0.1); }
+  }
+  @keyframes fortify-expand {
+    0%   { width: 40px; height: 40px; opacity: 0.8; }
+    100% { width: 110px; height: 110px; opacity: 0; }
+  }
+  @keyframes term-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+  .grid-bg {
+    background-image: linear-gradient(#f5f5f5 1px, transparent 1px), linear-gradient(90deg, #f5f5f5 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+</style>
+</head>
+<body class="font-body-md text-body-md antialiased selection:bg-primary selection:text-on-primary">
+
+<!-- TopNavBar -->
+<nav class="bg-surface fixed top-0 w-full z-50 border-b border-hairline transition-colors duration-200 ease-in-out">
+  <div class="flex justify-between items-center h-16 px-margin max-w-container-max mx-auto">
+    <div class="font-headline-md text-headline-md tracking-tighter text-primary">DK // SEC_ENG</div>
+    <div class="hidden md:flex space-x-8 font-label-caps text-label-caps" id="nav-links">
+      <a class="nav-link text-secondary pb-1 hover:text-primary hover:border-b hover:border-primary transition-colors" href="#about">About</a>
+      <a class="nav-link text-secondary pb-1 hover:text-primary hover:border-b hover:border-primary transition-colors" href="#work">Work</a>
+      <a class="nav-link text-secondary pb-1 hover:text-primary hover:border-b hover:border-primary transition-colors" href="#skills">Skills</a>
+      <a class="nav-link text-secondary pb-1 hover:text-primary hover:border-b hover:border-primary transition-colors" href="#certs">Certs</a>
+      <a class="nav-link text-secondary pb-1 hover:text-primary hover:border-b hover:border-primary transition-colors" href="#contact">Contact</a>
+    </div>
+    <button class="md:hidden font-label-caps text-label-caps text-primary p-2" id="nav-toggle" aria-label="Toggle menu">
+      <span class="material-symbols-outlined" id="nav-icon">menu</span>
+    </button>
+  </div>
+  <!-- Mobile dropdown -->
+  <div class="md:hidden hidden border-t border-hairline bg-surface" id="mobile-menu">
+    <div class="flex flex-col px-margin py-4 gap-5 font-label-caps text-label-caps">
+      <a class="text-secondary hover:text-primary transition-colors" href="#about">About</a>
+      <a class="text-secondary hover:text-primary transition-colors" href="#work">Work</a>
+      <a class="text-secondary hover:text-primary transition-colors" href="#skills">Skills</a>
+      <a class="text-secondary hover:text-primary transition-colors" href="#certs">Certs</a>
+      <a class="text-secondary hover:text-primary transition-colors" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<main class="pt-16 max-w-container-max mx-auto border-x border-hairline min-h-screen relative">
+
+  <!-- Hero Text -->
+  <section class="border-b border-hairline px-margin py-10 md:py-section-gap-sm">
+    <div class="flex flex-col md:flex-row gap-6 items-stretch">
+      <!-- Text box -->
+      <div class="bg-surface border border-hairline p-6 md:p-8 md:max-w-lg w-full">
+        <p class="font-mono text-[11px] tracking-[0.2em] uppercase text-secondary mb-4 md:mb-5">// SEC_ENG</p>
+        <h1 class="mb-5 md:mb-6 leading-none">
+          <span class="block text-[17px] md:text-[20px] font-light italic text-secondary tracking-tight leading-snug">I think like an adversary.</span>
+          <span class="block text-[30px] md:text-[38px] font-black text-primary tracking-tighter leading-tight mt-1">I build like<br>an engineer.</span>
+        </h1>
+        <p class="text-[13px] leading-relaxed text-secondary mb-7 max-w-sm">Endpoint hardening, cloud architecture, detection engineering, CI/CD security — full-stack defense, because threats don't respect architecture boundaries.</p>
+        <a class="inline-flex items-center gap-2 font-mono text-[12px] tracking-widest uppercase border border-primary bg-primary text-on-primary px-6 py-3 hover:bg-transparent hover:text-primary transition-colors" href="#work">View Work <span class="text-[16px] leading-none">→</span></a>
+      </div>
+      <!-- Terminal -->
+      <div class="hidden md:block flex-1 bg-surface border border-hairline p-7 font-mono text-[13px] leading-[1.8] overflow-hidden self-stretch" id="hero-terminal">
+        <div id="terminal-lines"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulation -->
+  <section class="border-b border-hairline relative h-[600px] simulation-container grid-bg" id="sim-container">
+    <!-- SVG topology lines -->
+    <svg id="sim-svg" class="absolute inset-0 w-full h-full" style="z-index:1;pointer-events:none;"></svg>
+
+    <!-- Defense cursor -->
+    <div class="defense-field" id="defense-cursor"></div>
+
+    <!-- HUD -->
+    <div class="absolute bg-surface p-3 border border-hairline z-10 pointer-events-none" style="top:16px;left:16px;min-width:160px;max-width:220px;">
+      <div class="font-label-mono text-label-mono space-y-2">
+        <div class="flex justify-between border-b border-hairline pb-1">
+          <span class="text-secondary">PACKETS_RX:</span>
+          <span id="counter-packets">0000</span>
+        </div>
+        <div class="flex justify-between border-b border-hairline pb-1">
+          <span class="text-secondary">BLOCKED:</span>
+          <span class="text-signal-green" id="counter-blocked">0000</span>
+        </div>
+        <div class="flex justify-between border-b border-hairline pb-1">
+          <span class="text-secondary">DEFENSE:</span>
+          <span class="text-alert-red" id="status-defense">IDLE</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-secondary">MODE:</span>
+          <span class="text-secondary" id="status-mode">MONITOR</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREAT_ACTOR (clickable) -->
+    <div class="absolute flex flex-col items-center gap-2 z-10 select-none" id="node-threat-wrap"
+         style="left:14%;top:62%;transform:translate(-50%,-50%);cursor:pointer;">
+      <span class="font-label-mono text-label-mono text-alert-red">THREAT_ACTOR</span>
+      <div class="node node-threat" id="node-threat"></div>
+      <span class="hidden md:block font-label-mono text-secondary" style="font-size:9px;letter-spacing:.1em;opacity:.5;">CLICK: SURGE</span>
+    </div>
+
+    <!-- RELAY_01 -->
+    <div class="absolute flex flex-col items-center gap-1 z-10 pointer-events-none select-none" id="relay-1-wrap"
+         style="left:35%;top:40%;transform:translate(-50%,-50%);">
+      <span class="font-label-mono text-secondary" style="font-size:9px;letter-spacing:.08em;">RELAY_01</span>
+      <div class="node-relay" id="relay-1"></div>
+    </div>
+
+    <!-- RELAY_02 -->
+    <div class="absolute flex flex-col items-center gap-1 z-10 pointer-events-none select-none" id="relay-2-wrap"
+         style="left:50%;top:78%;transform:translate(-50%,-50%);">
+      <span class="font-label-mono text-secondary" style="font-size:9px;letter-spacing:.08em;">RELAY_02</span>
+      <div class="node-relay" id="relay-2"></div>
+    </div>
+
+    <!-- RELAY_03 -->
+    <div class="absolute flex flex-col items-center gap-1 z-10 pointer-events-none select-none" id="relay-3-wrap"
+         style="left:65%;top:47%;transform:translate(-50%,-50%);">
+      <span class="font-label-mono text-secondary" style="font-size:9px;letter-spacing:.08em;">RELAY_03</span>
+      <div class="node-relay" id="relay-3"></div>
+    </div>
+
+    <!-- EDGE_NODE (clickable) -->
+    <div class="absolute flex flex-col items-center gap-2 z-10 select-none" id="node-edge-wrap"
+         style="left:86%;top:62%;transform:translate(-50%,-50%);cursor:pointer;">
+      <span class="font-label-mono text-label-mono text-signal-green">TARGET</span>
+      <div class="node node-edge" id="node-edge"></div>
+      <span class="hidden md:block font-label-mono text-secondary" style="font-size:9px;letter-spacing:.1em;opacity:.5;">CLICK: FORTIFY</span>
+    </div>
+  </section>
+
+  <!-- About / Context -->
+  <section class="border-b border-hairline py-section-gap-sm px-margin" id="about">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-4 border-r border-hairline pr-gutter">
+        <h2 class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Context // 01</h2>
+      </div>
+      <div class="md:col-span-8">
+        <p class="text-[20px] leading-[1.5] font-light tracking-tight max-w-2xl text-primary">
+          Security engineering isn't one discipline — it's every layer, and every layer has assumptions worth questioning. I work across the full stack not because I have to, but because the gaps between domains are exactly where things go wrong. Operational reality informs everything I build — controls that look right on paper and hold under real pressure aren't the same thing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Work -->
+  <section class="border-b border-hairline py-section-gap-sm" id="work">
+    <div class="px-margin mb-gutter grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-12">
+        <h2 class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Projects // 02</h2>
+        <p class="text-[13px] text-secondary mt-2">A selection of engagements — not everything, but the ones worth talking about.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-y border-hairline">
+      <!-- Card 1 -->
+      <div class="p-6 border-r border-hairline hover:bg-surface-muted transition-colors group">
+        <div class="font-label-mono text-label-mono text-secondary mb-4 flex justify-between">
+          <span>#PRJ-01</span>
+          <span class="material-symbols-outlined text-secondary group-hover:text-primary">cloud_done</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2">Cloud Security Controls</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Designed and implemented security controls across a cloud environment — access policies, logging pipelines, and centralized alerting.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">CSPM</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">IAM</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">Cloud</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="p-6 border-r border-hairline hover:bg-surface-muted transition-colors group">
+        <div class="font-label-mono text-label-mono text-secondary mb-4 flex justify-between">
+          <span>#PRJ-02</span>
+          <span class="material-symbols-outlined text-secondary group-hover:text-primary">shield</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2">Endpoint Hardening &amp; Detection</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Hardened endpoints across multiple OS platforms against a security baseline. Built detection coverage for host-level threats and enforced configuration at scale.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">NIST</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">EDR</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">Detection</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="p-6 border-r border-hairline hover:bg-surface-muted transition-colors group">
+        <div class="font-label-mono text-label-mono text-secondary mb-4 flex justify-between">
+          <span>#PRJ-03</span>
+          <span class="material-symbols-outlined text-secondary group-hover:text-primary">code</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2">Web Application Security</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Worked closely with a development team to find and close security gaps before they hit production. Covered threat modeling, code review, and hands-on testing.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">AppSec</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">Code Review</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">PenTest</span>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="p-6 hover:bg-surface-muted transition-colors group">
+        <div class="font-label-mono text-label-mono text-secondary mb-4 flex justify-between">
+          <span>#PRJ-04</span>
+          <span class="material-symbols-outlined text-secondary group-hover:text-primary">account_tree</span>
+        </div>
+        <h3 class="font-headline-md text-headline-md mb-2">CI/CD Hardening &amp; SIEM/SOAR</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Secured CI/CD pipelines against supply chain risks, built logging pipelines feeding into SIEM, and authored SOAR playbooks to automate operations.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">CI/CD</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">SIEM</span>
+          <span class="border border-hairline px-2 py-1 font-label-caps text-label-caps text-xs">SOAR</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="border-b border-hairline py-section-gap-sm px-margin" id="skills">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-8">
+      <div class="md:col-span-12">
+        <h2 class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Domains // 03</h2>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-0 border border-hairline bg-surface">
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">01. Web Application Security</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">02. Cloud Security</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">03. SIEM Engineering</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">04. Endpoint Hardening</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">05. SOAR &amp; Automation</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">06. Digital Forensics</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">07. IAM &amp; OAuth</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">08. AI Security</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">09. Scripting (Python/Bash/PowerShell)</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">10. CI/CD Hardening</div>
+      <div class="p-4 border-b border-hairline font-label-mono text-label-mono">11. Vulnerability Management</div>
+      <div class="p-4 font-label-mono text-label-mono">12. Penetration Testing</div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="border-b border-hairline py-section-gap-sm px-margin" id="certs">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-4 border-r border-hairline pr-gutter">
+        <h2 class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Credentials // 04</h2>
+      </div>
+      <div class="md:col-span-8">
+        <div class="grid grid-cols-1 gap-0 border border-hairline">
+          <div class="flex items-center justify-between p-4 border-b border-hairline hover:bg-surface-muted transition-colors">
+            <div>
+              <span class="font-headline-md text-headline-md block">OSCP+</span>
+              <span class="font-label-mono text-label-mono text-secondary">Offensive Security Certified Professional+</span>
+            </div>
+            <span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b border-hairline hover:bg-surface-muted transition-colors">
+            <div>
+              <span class="font-headline-md text-headline-md block">CEH</span>
+              <span class="font-label-mono text-label-mono text-secondary">Certified Ethical Hacker</span>
+            </div>
+            <span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b border-hairline hover:bg-surface-muted transition-colors">
+            <div>
+              <span class="font-headline-md text-headline-md block">GCIH</span>
+              <span class="font-label-mono text-label-mono text-secondary">GIAC Certified Incident Handler</span>
+            </div>
+            <span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+          </div>
+          <div class="flex items-center justify-between p-4 border-b border-hairline hover:bg-surface-muted transition-colors">
+            <div>
+              <span class="font-headline-md text-headline-md block">Security+</span>
+              <span class="font-label-mono text-label-mono text-secondary">CompTIA Security+</span>
+            </div>
+            <span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+          </div>
+          <div class="flex items-center justify-between p-4 hover:bg-surface-muted transition-colors">
+            <div>
+              <span class="font-headline-md text-headline-md block">Linux+</span>
+              <span class="font-label-mono text-label-mono text-secondary">CompTIA Linux+</span>
+            </div>
+            <span class="material-symbols-outlined text-on-tertiary-container">verified</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="py-section-gap-sm px-margin" id="contact">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-4 border-r border-hairline pr-gutter">
+        <h2 class="font-label-mono text-label-mono text-secondary uppercase tracking-widest">Contact // 05</h2>
+      </div>
+      <div class="md:col-span-8">
+        <p class="font-body-lg text-body-lg max-w-xl mb-8">All the ways to reach me.</p>
+        <div class="flex flex-col gap-4 font-label-mono text-label-mono">
+          <a href="mailto:dmitry.kolyvagin@gmail.com" class="flex items-center gap-3 hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">mail</span>
+            <span>dmitry.kolyvagin@gmail.com</span>
+          </a>
+          <a href="https://github.com/dkoly" class="flex items-center gap-3 hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">code</span>
+            <span>github.com/dkoly</span>
+          </a>
+          <a href="https://linkedin.com/in/dmitry-kolyvagin" class="flex items-center gap-3 hover:text-on-tertiary-container transition-colors">
+            <span class="material-symbols-outlined text-secondary">link</span>
+            <span>linkedin.com/in/dmitry-kolyvagin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface w-full border-t border-hairline">
+  <div class="flex flex-col md:flex-row justify-between items-center py-gutter px-margin max-w-container-max mx-auto gap-unit">
+    <div class="font-label-caps text-label-caps text-primary">
+      © 2026 DK // SEC_ENG. ALL RIGHTS RESERVED.
+    </div>
+    <div class="flex gap-6 font-label-mono text-label-mono text-on-surface-variant">
+      <a class="hover:text-on-tertiary-container underline transition-all duration-300" href="mailto:dmitry.kolyvagin@gmail.com">Email</a>
+      <a class="hover:text-on-tertiary-container underline transition-all duration-300" href="https://github.com/dkoly">GitHub</a>
+      <a class="hover:text-on-tertiary-container underline transition-all duration-300" href="https://linkedin.com/in/dmitry-kolyvagin">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const container   = document.getElementById('sim-container');
+  const cursor      = document.getElementById('defense-cursor');
+  const svg         = document.getElementById('sim-svg');
+  const elPackets   = document.getElementById('counter-packets');
+  const elBlocked   = document.getElementById('counter-blocked');
+  const elDefense   = document.getElementById('status-defense');
+  const elMode      = document.getElementById('status-mode');
+
+  // Node definitions: percentage [left%, top%] within container
+  const NODE = {
+    threat: { pct: [14, 62] },
+    relay1: { pct: [35, 40] },
+    relay2: { pct: [50, 78] },
+    relay3: { pct: [65, 47] },
+    edge:   { pct: [86, 62] },
+  };
+
+  // Topology edges for SVG lines
+  const EDGES = [
+    ['threat','relay1'], ['threat','relay2'],
+    ['relay1','relay3'], ['relay1','relay2'],
+    ['relay2','relay3'], ['relay2','edge'],
+    ['relay3','edge'],
+  ];
+
+  // Multi-hop routing paths
+  const PATHS = [
+    ['threat','relay1','relay3','edge'],
+    ['threat','relay2','edge'],
+    ['threat','relay1','relay2','relay3','edge'],
+    ['threat','relay2','relay3','edge'],
+  ];
+
+  // Node element IDs
+  const NODE_EL = {
+    threat: 'node-threat',
+    relay1: 'relay-1',
+    relay2: 'relay-2',
+    relay3: 'relay-3',
+    edge:   'node-edge',
+  };
+
+  const ATTACK_TYPES    = ['PRIV-ESC', 'RCE', 'C2', 'BRUTE', 'LFI', 'LATERAL', 'CVE'];
+  const RELAY_THRESHOLD = 10;
+  const relayHits       = { relay1: 0, relay2: 0, relay3: 0 };
+  const relayComp       = { relay1: false, relay2: false, relay3: false };
+
+  let packetsCount = 0, blockedCount = 0;
+  let isDefending = false, isFortified = false, isHoveringNode = false;
+  let mouseX = 0, mouseY = 0;
+  const packets = [];
+  const pad = n => String(n).padStart(4, '0');
+
+  function nodePos(key) {
+    const el = document.getElementById(NODE_EL[key]);
+    const cr = container.getBoundingClientRect();
+    if (el) {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - cr.left + r.width / 2, y: r.top - cr.top + r.height / 2 };
+    }
+    const [lp, tp] = NODE[key].pct;
+    return { x: cr.width * lp / 100, y: cr.height * tp / 100 };
+  }
+
+  // Draw SVG topology lines
+  function drawLines() {
+    svg.innerHTML = '';
+    EDGES.forEach(([a, b]) => {
+      const pa = nodePos(a), pb = nodePos(b);
+      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('x1', pa.x); line.setAttribute('y1', pa.y);
+      line.setAttribute('x2', pb.x); line.setAttribute('y2', pb.y);
+      line.setAttribute('class', 'sim-line');
+      svg.appendChild(line);
+    });
+  }
+  drawLines();
+  window.addEventListener('resize', drawLines);
+
+  // Disable defense cursor when hovering clickable nodes
+  ['node-threat-wrap', 'node-edge-wrap'].forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('mouseenter', () => {
+      isHoveringNode = true;
+      cursor.style.opacity = '0';
+      if (!isFortified) {
+        isDefending = false;
+        elDefense.textContent = 'IDLE';
+        elDefense.className = 'text-alert-red';
+      }
+    });
+    el.addEventListener('mouseleave', () => {
+      isHoveringNode = false;
+      cursor.style.opacity = '1';
+    });
+  });
+
+  // Mouse defense
+  container.addEventListener('mousemove', e => {
+    const r = container.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    mouseY = e.clientY - r.top;
+
+    if (isHoveringNode || isFortified) return;
+
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top  = mouseY + 'px';
+    if (!isDefending) {
+      isDefending = true;
+      cursor.classList.add('active');
+      elDefense.textContent = 'ACTIVE';
+      elDefense.className = 'text-signal-green';
+    }
+    clearTimeout(window._dt);
+    window._dt = setTimeout(() => {
+      isDefending = false;
+      cursor.classList.remove('active');
+      elDefense.textContent = 'IDLE';
+      elDefense.className = 'text-alert-red';
+    }, 500);
+  });
+
+  container.addEventListener('mouseleave', () => {
+    if (isFortified) return;
+    isDefending = false;
+    cursor.classList.remove('active');
+    elDefense.textContent = 'IDLE';
+    elDefense.className = 'text-alert-red';
+  });
+
+  // THREAT_ACTOR click → SURGE
+  document.getElementById('node-threat-wrap').addEventListener('click', () => {
+    const el = document.getElementById('node-threat');
+    if (el.classList.contains('surging')) return;
+    el.classList.add('surging');
+    elMode.textContent = 'SURGE';
+    elMode.className = 'text-alert-red';
+    for (let i = 0; i < 10; i++) setTimeout(spawnPacket, i * 70);
+    setTimeout(() => {
+      el.classList.remove('surging');
+      elMode.textContent = 'MONITOR';
+      elMode.className = 'text-secondary';
+    }, 2200);
+  });
+
+  // EDGE_NODE click → FORTIFY (3 s shield)
+  document.getElementById('node-edge-wrap').addEventListener('click', () => {
+    if (isFortified) return;
+    isFortified = true;
+    isDefending = false;
+    cursor.classList.remove('active');
+    cursor.style.opacity = '0';
+    const edgeEl = document.getElementById('node-edge');
+    edgeEl.classList.add('fortified');
+    resetRelays();
+    elMode.textContent = 'FORTIFY';
+    elMode.className = 'text-signal-green';
+    elDefense.textContent = 'ACTIVE';
+    elDefense.className = 'text-signal-green';
+
+    // Fortify ripple rings
+    let rings = 0;
+    const ringTimer = setInterval(() => {
+      const pos = nodePos('edge');
+      const ring = document.createElement('div');
+      ring.className = 'fortify-ring';
+      ring.style.left = pos.x + 'px';
+      ring.style.top  = pos.y + 'px';
+      container.appendChild(ring);
+      setTimeout(() => ring.remove(), 900);
+      if (++rings >= 12) clearInterval(ringTimer);
+    }, 250);
+
+    setTimeout(() => {
+      isFortified = false;
+      edgeEl.classList.remove('fortified');
+      cursor.style.opacity = '1';
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top  = mouseY + 'px';
+      elMode.textContent = 'MONITOR';
+      elMode.className = 'text-secondary';
+      elDefense.textContent = 'IDLE';
+      elDefense.className = 'text-alert-red';
+    }, 3000);
+  });
+
+  function pulseRelay(key) {
+    const el = document.getElementById(NODE_EL[key]);
+    if (!el) return;
+    el.classList.add('active');
+    setTimeout(() => el.classList.remove('active'), 150);
+  }
+
+  function hitRelay(key) {
+    if (!(key in relayHits) || relayComp[key]) return;
+    relayHits[key]++;
+    if (relayHits[key] >= RELAY_THRESHOLD) {
+      relayComp[key] = true;
+      const el = document.getElementById(NODE_EL[key]);
+      if (el) el.classList.add('compromised');
+    }
+  }
+
+  function resetRelays() {
+    ['relay1','relay2','relay3'].forEach(k => {
+      relayHits[k] = 0;
+      relayComp[k] = false;
+      const el = document.getElementById(NODE_EL[k]);
+      if (el) el.classList.remove('compromised');
+    });
+  }
+
+  function flashEdge() {
+    const el = document.getElementById('node-edge');
+    el.style.boxShadow = '0 0 16px #00a86b';
+    setTimeout(() => { el.style.boxShadow = ''; }, 250);
+  }
+
+  function blockPacket(p, i) {
+    p.active = false;
+    p.el.classList.add('blocked');
+    blockedCount++;
+    elBlocked.textContent = pad(blockedCount);
+    setTimeout(() => {
+      p.el.style.transform = 'scale(3)';
+      p.el.style.opacity = '0';
+      setTimeout(() => p.el.remove(), 200);
+    }, 40);
+    packets.splice(i, 1);
+  }
+
+  function absorbPacket(p, i) {
+    p.active = false;
+    p.el.style.transition = 'opacity 0.18s, transform 0.18s';
+    p.el.style.transform = 'scale(1.8)';
+    p.el.style.opacity = '0';
+    setTimeout(() => p.el.remove(), 200);
+    packets.splice(i, 1);
+  }
+
+  function spawnPacket() {
+    const path = PATHS[Math.floor(Math.random() * PATHS.length)];
+    const waypoints = path.map(nodePos);
+    packetsCount++;
+    elPackets.textContent = pad(packetsCount);
+    const attackType = ATTACK_TYPES[Math.floor(Math.random() * ATTACK_TYPES.length)];
+    const el = document.createElement('div');
+    el.className = 'packet';
+    el.style.left = waypoints[0].x + 'px';
+    el.style.top  = waypoints[0].y + 'px';
+    el.innerHTML = `<span class="packet-label">${attackType}</span>`;
+    container.appendChild(el);
+    packets.push({
+      el, path,
+      waypoints,
+      wp: 1,
+      x: waypoints[0].x,
+      y: waypoints[0].y,
+      speed: 1.5 + Math.random() * 1.8,
+      active: true,
+    });
+  }
+
+  function updatePackets() {
+    const defRadius = cursor.classList.contains('active') ? 48 : 32;
+
+    for (let i = packets.length - 1; i >= 0; i--) {
+      const p = packets[i];
+      if (!p.active) continue;
+
+      const tgt = p.waypoints[p.wp];
+      const dx = tgt.x - p.x;
+      const dy = tgt.y - p.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+
+      if (dist < p.speed + 2) {
+        const key = p.path[p.wp];
+        if (key.startsWith('relay')) {
+          pulseRelay(key);
+          if (!relayComp[key]) {
+            hitRelay(key);
+            absorbPacket(p, i);
+            continue;
+          }
+        }
+        p.wp++;
+        if (p.wp >= p.waypoints.length) {
+          flashEdge();
+          p.el.remove();
+          packets.splice(i, 1);
+          continue;
+        }
+        p.waypoints = p.path.map(nodePos);
+      }
+
+      p.x += (dx / dist) * p.speed;
+      p.y += (dy / dist) * p.speed;
+      p.el.style.left = p.x + 'px';
+      p.el.style.top  = p.y + 'px';
+
+      // Fortify: block packets near TARGET node
+      if (isFortified) {
+        const tp = nodePos('edge');
+        const dd = Math.sqrt((p.x-tp.x)**2 + (p.y-tp.y)**2);
+        if (dd < 55) { blockPacket(p, i); continue; }
+      }
+
+      // Mouse defense (disabled when hovering nodes or during fortify)
+      if (isDefending && !isHoveringNode && !isFortified) {
+        const dd = Math.sqrt((p.x-mouseX)**2 + (p.y-mouseY)**2);
+        if (dd < defRadius) { blockPacket(p, i); continue; }
+      }
+    }
+    requestAnimationFrame(updatePackets);
+  }
+
+  setInterval(spawnPacket, 380);
+  updatePackets();
+})();
+
+// Mobile nav toggle
+(function () {
+  const toggle = document.getElementById('nav-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  const icon   = document.getElementById('nav-icon');
+  toggle.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden');
+    icon.textContent = open ? 'menu' : 'close';
+  });
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      icon.textContent = 'menu';
+    });
+  });
+})();
+
+// Active nav on scroll
+(function () {
+  const sectionIds = ['about', 'work', 'skills', 'certs', 'contact'];
+  const links      = document.querySelectorAll('a.nav-link');
+  const NAV_H      = 72; // px offset for fixed nav
+
+  function setActive(id) {
+    links.forEach(link => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('text-on-tertiary-container',   active);
+      link.classList.toggle('border-b',                     active);
+      link.classList.toggle('border-on-tertiary-container', active);
+      link.classList.toggle('text-secondary',              !active);
+    });
+  }
+
+  function onScroll() {
+    // At page bottom → last section wins regardless of offsetTop
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 20) {
+      setActive(sectionIds[sectionIds.length - 1]);
+      return;
+    }
+    const scrollY = window.scrollY + NAV_H;
+    let current = null;
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollY) current = id;
+    }
+    if (current) setActive(current);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+
+<script>
+(function() {
+  const LINES = [
+    { kind: 'input',  text: 'whoami' },
+    { kind: 'output', text: 'Dmitry Kolyvagin — Security Engineer' },
+    { kind: 'gap' },
+    { kind: 'input',  text: 'status' },
+    { kind: 'output', text: '6+ years experience' },
+    { kind: 'gap' },
+    { kind: 'input',  text: 'skills --top' },
+    { kind: 'output', text: 'Cloud Security · Detection Eng · AppSec' },
+    { kind: 'output', text: 'Endpoint · CI/CD · SIEM/SOAR' },
+    { kind: 'gap' },
+    { kind: 'input',  text: 'certs --list' },
+    { kind: 'output', text: 'OSCP+  CEH  GCIH  Security+  Linux+' },
+    { kind: 'gap' }
+  ];
+
+  const C_PROMPT = '#999';
+  const C_INPUT  = '#1a1c1c';
+  const C_OUTPUT = '#5e5e5e';
+  const C_CURSOR = '#1a1c1c';
+  const CHAR_MS      = 52;
+  const LINE_PAUSE   = 200;
+  const OUTPUT_PAUSE = 70;
+  const LOOP_PAUSE   = 20000;
+  const CLEAR_PAUSE  = 500;
+
+  const container = document.getElementById('terminal-lines');
+  if (!container) return;
+
+  function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  let cursorEl = null;
+  let cursorWrapper = null;
+
+  function removeCursor() {
+    if (cursorWrapper) { cursorWrapper.remove(); cursorWrapper = null; }
+    else if (cursorEl) { cursorEl.remove(); }
+    cursorEl = null;
+  }
+
+  function appendCursor(target = container, withPrompt = false) {
+    removeCursor();
+    cursorEl = document.createElement('span');
+    cursorEl.style.cssText = `display:inline-block;width:7px;height:14px;background:${C_CURSOR};vertical-align:middle;animation:term-blink 1s step-end infinite;margin-left:1px;`;
+    if (withPrompt) {
+      cursorWrapper = document.createElement('div');
+      cursorWrapper.style.color = C_INPUT;
+      cursorWrapper.innerHTML = `<span style="color:${C_PROMPT}">$</span> `;
+      cursorWrapper.appendChild(cursorEl);
+      target.appendChild(cursorWrapper);
+    } else {
+      target.appendChild(cursorEl);
+    }
+  }
+
+  function addLine(html, color) {
+    removeCursor();
+    const el = document.createElement('div');
+    if (color) el.style.color = color;
+    el.innerHTML = html;
+    container.appendChild(el);
+    return el;
+  }
+
+  async function typeSequence() {
+    for (const line of LINES) {
+      if (line.kind === 'gap') { addLine('&nbsp;'); await delay(LINE_PAUSE); continue; }
+      if (line.kind === 'input') {
+        const row   = addLine(`<span style="color:${C_PROMPT}">$</span> `, C_INPUT);
+        const typed = document.createElement('span');
+        row.appendChild(typed);
+        appendCursor(row);
+        for (const ch of line.text) { typed.textContent += ch; await delay(CHAR_MS); }
+        await delay(LINE_PAUSE);
+      }
+      if (line.kind === 'output') {
+        await delay(OUTPUT_PAUSE);
+        addLine(line.text, C_OUTPUT);
+        await delay(LINE_PAUSE / 2);
+      }
+    }
+    appendCursor(container, true);
+  }
+
+  async function typeClear() {
+    const row   = addLine(`<span style="color:${C_PROMPT}">$</span> `, C_INPUT);
+    const typed = document.createElement('span');
+    row.appendChild(typed);
+    appendCursor(row);
+    for (const ch of 'clear') { typed.textContent += ch; await delay(CHAR_MS); }
+    await delay(CLEAR_PAUSE);
+  }
+
+  async function loop() {
+    await delay(600);
+    while (true) {
+      await typeSequence();
+      await delay(LOOP_PAUSE);
+      await typeClear();
+      removeCursor();
+      container.innerHTML = '';
+      await delay(300);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loop);
+  } else {
+    loop();
+  }
+})();
+</script>
+</body>
+</html>
